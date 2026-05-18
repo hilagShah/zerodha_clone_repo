@@ -1,19 +1,20 @@
-import React , { useState, useEffect} from "react";
+import React, { useState, useEffect } from "react";
 import axios from "axios";
 // import { holdings } from "../data/data";
 
 const Holdings = () => {
   const [allHoldings, setAllHoldings] = useState([]);
+  const generalContext = React.useContext(require("./GeneralContext").default);
 
   useEffect(() => {
-    axios.get('http://localhost:3006/addholdings')
+    axios.get('http://localhost:3006/addholdings', { withCredentials: true })
       .then(response => {
         setAllHoldings(response.data);
       })
       .catch(error => {
         console.error('There was an error fetching the holdings data!', error);
-      }); 
-  }, []);
+      });
+  }, [generalContext.lastUpdated]);
   return (
     <>
       <h3 className="title">Holdings ({allHoldings.length})</h3>
@@ -31,14 +32,14 @@ const Holdings = () => {
             <th>Day chg.</th>
           </tr>
 
-          {allHoldings.map((stock,index) => {
+          {allHoldings.map((stock, index) => {
             const curVal = stock.price * stock.qty;
             const isProfit = curVal - (stock.avg * stock.qty) >= 0.0;
             const profitClass = isProfit ? "profit" : "loss";
             const dayClass = stock.isLoss ? "loss" : "profit";
 
             return (
-              <tr key = {index}>
+              <tr key={index}>
                 <td>{stock.name}</td>
                 <td>{stock.qty}</td>
                 <td>{stock.avg.toFixed(2)}</td>
@@ -56,18 +57,20 @@ const Holdings = () => {
       <div className="row">
         <div className="col">
           <h5>
-            29,875.<span>55</span>{" "}
+            {allHoldings.reduce((acc, stock) => acc + (stock.avg * stock.qty), 0).toFixed(2)}{" "}
           </h5>
           <p>Total investment</p>
         </div>
         <div className="col">
           <h5>
-            31,428.<span>95</span>{" "}
+            {allHoldings.reduce((acc, stock) => acc + (stock.price * stock.qty), 0).toFixed(2)}{" "}
           </h5>
           <p>Current value</p>
         </div>
         <div className="col">
-          <h5>1,553.40 (+5.20%)</h5>
+          <h5>
+            {(allHoldings.reduce((acc, stock) => acc + (stock.price * stock.qty), 0) - allHoldings.reduce((acc, stock) => acc + (stock.avg * stock.qty), 0)).toFixed(2)} (+0.00%)
+          </h5>
           <p>P&L</p>
         </div>
       </div>

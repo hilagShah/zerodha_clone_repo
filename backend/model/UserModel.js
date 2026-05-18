@@ -19,10 +19,14 @@ const userSchema = new mongoose.Schema({
     type: Date,
     default: new Date(),
   },
+  funds: {
+    type: Number,
+    default: 0,
+  },
 });
 
 userSchema.pre("save", async function () {
   this.password = await bcrypt.hash(this.password, 12);
 });
 
-module.exports = mongoose.model("User", userSchema);
+module.exports = mongoose.model("User", userSchema);     

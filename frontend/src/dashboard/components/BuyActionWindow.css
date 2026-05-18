@@ -180,6 +180,10 @@
   .btn-blue {
     background: #4184f3;
   } 
+
+  .btn-red {
+    background: #f45f5f;
+  }
   
   sudo selectors
    .tab button::after {

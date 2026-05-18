@@ -1,10 +1,15 @@
 const { Schema } = require('mongoose');
 
 const OrdersSchema = new Schema({
+    user: {
+        type: Schema.Types.ObjectId,
+        ref: "User",
+        required: true,
+    },
     name: String,
-    qty : Number,
+    qty: Number,
     price: Number,
-    mode : String,
+    mode: String,
 });
 
 module.exports = { OrdersSchema };
